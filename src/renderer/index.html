@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:;">
+  <title>DeepGuard - Security Scanner</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="../../assets/icon.png" alt="DeepGuard" class="logo-icon">
+        <h1>DeepGuard</h1>
+      </div>
+
+      <nav class="nav">
+        <a href="#" class="nav-item active" data-view="scan">
+          <span class="nav-icon">🔍</span>
+          <span>Scan</span>
+        </a>
+        <a href="#" class="nav-item" data-view="results">
+          <span class="nav-icon">📊</span>
+          <span>Results</span>
+        </a>
+        <a href="#" class="nav-item" data-view="about">
+          <span class="nav-icon">ℹ️</span>
+          <span>About</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="version">v1.0.0</div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Scan View -->
+      <section id="scan-view" class="view active">
+        <div class="scan-header">
+          <h2>Security Scan</h2>
+          <p class="subtitle">Analyze your codebase for security vulnerabilities</p>
+        </div>
+
+        <div class="scan-card">
+          <div class="folder-selector">
+            <div class="folder-icon">📁</div>
+            <div class="folder-info">
+              <div class="folder-label">Select Folder to Scan</div>
+              <div id="selected-folder" class="folder-path">No folder selected</div>
+            </div>
+            <button id="browse-btn" class="btn btn-secondary">Browse</button>
+          </div>
+
+          <div class="scan-options">
+            <h3>Categories to Scan</h3>
+            <div class="category-grid">
+              <label class="category-option">
+                <input type="checkbox" name="category" value="frontend" checked>
+                <span class="category-card">
+                  <span class="category-icon">🖥️</span>
+                  <span class="category-name">Frontend</span>
+                  <span class="category-desc">XSS, CORS, Injection</span>
+                </span>
+              </label>
+              <label class="category-option">
+                <input type="checkbox" name="category" value="middleware" checked>
+                <span class="category-card">
+                  <span class="category-icon">🔗</span>
+                  <span class="category-name">Middleware</span>
+                  <span class="category-desc">Auth, CSRF, Headers</span>
+                </span>
+              </label>
+              <label class="category-option">
+                <input type="checkbox" name="category" value="backend" checked>
+                <span class="category-card">
+                  <span class="category-icon">⚙️</span>
+                  <span class="category-name">Backend</span>
+                  <span class="category-desc">Command, SSRF, XXE</span>
+                </span>
+              </label>
+              <label class="category-option">
+                <input type="checkbox" name="category" value="database" checked>
+                <span class="category-card">
+                  <span class="category-icon">🗄️</span>
+                  <span class="category-name">Database</span>
+                  <span class="category-desc">SQL/NoSQL Injection</span>
+                </span>
+              </label>
+              <label class="category-option">
+                <input type="checkbox" name="category" value="dataProtection" checked>
+                <span class="category-card">
+                  <span class="category-icon">🔐</span>
+                  <span class="category-name">Data Protection</span>
+                  <span class="category-desc">Encryption, PII, Hashing</span>
+                </span>
+              </label>
+              <label class="category-option">
+                <input type="checkbox" name="category" value="configuration" checked>
+                <span class="category-card">
+                  <span class="category-icon">⚙️</span>
+                  <span class="category-name">Configuration</span>
+                  <span class="category-desc">Secrets, Keys, Env</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="scan-actions">
+            <button id="scan-btn" class="btn btn-primary btn-large" disabled>
+              <span class="btn-icon">🚀</span>
+              <span>Run Security Scan</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Section -->
+        <div id="progress-section" class="progress-section hidden">
+          <div class="scanner-animation">
+            <div class="scanner-icon">
+              <div class="scanner-ring"></div>
+              <div class="scanner-ring"></div>
+              <div class="scanner-ring"></div>
+              <div class="scanner-core"><img src="../../assets/icon.png" alt="Scanning" class="scanner-icon-img"></div>
+            </div>
+            <div class="scanner-text">Scanning for vulnerabilities...</div>
+            <button id="cancel-btn" class="btn btn-secondary">Cancel</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results View -->
+      <section id="results-view" class="view">
+        <div class="results-header">
+          <h2>Scan Results</h2>
+          <div id="results-summary" class="results-summary"></div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div id="summary-cards" class="summary-cards"></div>
+
+        <!-- Filters -->
+        <div class="filter-bar">
+          <div class="filter-group">
+            <span class="filter-label">Severity:</span>
+            <button class="filter-btn severity-filter active" data-severity="all">All</button>
+            <button class="filter-btn severity-filter critical" data-severity="CRITICAL">Critical</button>
+            <button class="filter-btn severity-filter high" data-severity="HIGH">High</button>
+            <button class="filter-btn severity-filter medium" data-severity="MEDIUM">Medium</button>
+            <button class="filter-btn severity-filter low" data-severity="LOW">Low</button>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">Category:</span>
+            <button class="filter-btn category-filter active" data-category="all">All</button>
+            <button class="filter-btn category-filter" data-category="frontend">🖥️ Frontend</button>
+            <button class="filter-btn category-filter" data-category="middleware">🔗 Middleware</button>
+            <button class="filter-btn category-filter" data-category="backend">⚙️ Backend</button>
+            <button class="filter-btn category-filter" data-category="database">🗄️ Database</button>
+            <button class="filter-btn category-filter" data-category="dataProtection">🔐 Data</button>
+            <button class="filter-btn category-filter" data-category="configuration">⚙️ Config</button>
+          </div>
+        </div>
+
+        <!-- Issues List -->
+        <div id="issues-container" class="issues-container"></div>
+      </section>
+
+      <!-- About View -->
+      <section id="about-view" class="view">
+        <div class="about-content">
+          <img src="../../assets/icon.png" alt="DeepGuard" class="about-logo">
+          <h2>DeepGuard</h2>
+          <p class="about-tagline">Security Scanner for Modern Codebases</p>
+
+          <div class="about-description">
+            <p>DeepGuard analyzes your code like a senior security engineer, identifying vulnerabilities across:</p>
+            <ul>
+              <li><strong>Frontend:</strong> XSS, CORS misconfigurations, DOM-based attacks</li>
+              <li><strong>Middleware:</strong> Missing security headers, CSRF, rate limiting</li>
+              <li><strong>Backend:</strong> Command injection, SSRF, deserialization</li>
+              <li><strong>Database:</strong> SQL/NoSQL injection, hardcoded credentials</li>
+              <li><strong>Data Protection:</strong> Weak encryption, plaintext passwords, PII exposure</li>
+              <li><strong>Configuration:</strong> Exposed secrets, API keys, private keys</li>
+            </ul>
+          </div>
+
+          <div class="about-credits">
+            <p>Built with security in mind.</p>
+            <p class="author">Created by Peter van de Put</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Issue Detail Modal -->
+  <div id="issue-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">Issue Details</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

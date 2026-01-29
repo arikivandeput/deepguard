@@ -1,0 +1,51 @@
+# =============================================================================
+# Docker Compose - NGINX Reverse Proxy
+# =============================================================================
+# High-level function: Main NGINX reverse proxy that handles ports 80/443
+#                      for all websites on this machine.
+#
+# Disclaimer: No warranties for correct function.
+# Last-modified: 2025-01-28 [2025-01-28]
+# Operating systems: Linux, macOS
+# Written by: Peter van de Put
+# =============================================================================
+#
+# Usage:
+#   1. First create the shared network:
+#      docker network create web-proxy
+#
+#   2. Generate SSL certificates (run generate-certs.sh first)
+#
+#   3. Start the reverse proxy:
+#      docker compose -f docker-compose.nginx.yml up -d
+#
+# =============================================================================
+
+services:
+  nginx-proxy:
+    image: nginx:alpine
+    container_name: nginx-reverse-proxy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      # NGINX configuration
+      - ./nginx/proxy.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/sites-enabled:/etc/nginx/sites-enabled:ro
+      # SSL certificates
+      - ./nginx/certs:/etc/nginx/certs:ro
+      # Logs
+      - ./nginx/logs:/var/log/nginx
+    networks:
+      - web-proxy
+    healthcheck:
+      test: ["CMD", "nginx", "-t"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+networks:
+  web-proxy:
+    external: true

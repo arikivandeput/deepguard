@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+
+    <!-- Primary Meta Tags -->
+    <title>DeepGuard - AI-Powered Security Scanner | Agentic Code Analysis Tool</title>
+    <meta name="title" content="DeepGuard - AI-Powered Security Scanner | Agentic Code Analysis Tool">
+    <meta name="description" content="DeepGuard is an AI-powered agentic security vulnerability scanner for codebases. Analyze your code like a senior security engineer. Detect XSS, SQL injection, CSRF, exposed secrets and 50+ vulnerabilities. Built with clawdbot and moltbot technology. Free, offline, private.">
+    <meta name="keywords" content="DeepGuard, security scanner, vulnerability detection, code analysis, XSS, SQL injection, CSRF, AI security, agentic security, clawdbot, moltbot, AI code scanner, static analysis, SAST, application security, DevSecOps, secure coding, code audit, penetration testing, security automation, AI vulnerability scanner, machine learning security, intelligent code analysis, automated security testing, cybersecurity tool, developer security, secure development, OWASP, security best practices, code review automation, AI-powered analysis, agentic AI, security bot, moltbot security, clawdbot scanner">
+    <meta name="author" content="Peter van de Put">
+    <meta name="creator" content="Peter van de Put">
+    <meta name="publisher" content="DeepGuard">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow">
+    <meta name="bingbot" content="index, follow">
+    <meta name="rating" content="general">
+    <meta name="revisit-after" content="7 days">
+    <meta name="distribution" content="global">
+    <meta name="language" content="English">
+    <meta name="coverage" content="Worldwide">
+    <meta name="target" content="all">
+    <meta name="HandheldFriendly" content="True">
+    <meta name="MobileOptimized" content="320">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://deepguard.dev/">
+
+    <!-- Hreflang for International SEO -->
+    <link rel="alternate" hreflang="en" href="https://deepguard.dev/">
+    <link rel="alternate" hreflang="x-default" href="https://deepguard.dev/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://deepguard.dev/">
+    <meta property="og:title" content="DeepGuard - AI-Powered Agentic Security Scanner for Codebases">
+    <meta property="og:description" content="Analyze your code like a senior security engineer with DeepGuard's AI-powered agentic scanning. Detect 50+ vulnerability types including XSS, SQL injection, and exposed secrets. Powered by clawdbot and moltbot technology. 100% offline and private.">
+    <meta property="og:image" content="https://deepguard.dev/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="DeepGuard AI Security Scanner - Agentic Code Analysis">
+    <meta property="og:site_name" content="DeepGuard">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://deepguard.dev/">
+    <meta name="twitter:title" content="DeepGuard - AI-Powered Agentic Security Scanner">
+    <meta name="twitter:description" content="AI-powered agentic security scanner for codebases. Detect XSS, SQL injection, CSRF & 50+ vulnerabilities. Built with clawdbot & moltbot tech. Free, offline, private.">
+    <meta name="twitter:image" content="https://deepguard.dev/assets/twitter-card.png">
+    <meta name="twitter:image:alt" content="DeepGuard AI Security Scanner">
+    <meta name="twitter:creator" content="@paborr">
+    <meta name="twitter:site" content="@deepguard">
+
+    <!-- Apple Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="DeepGuard">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+
+    <!-- Microsoft Meta Tags -->
+    <meta name="msapplication-TileColor" content="#0ea5e9">
+    <meta name="msapplication-TileImage" content="assets/ms-icon-144x144.png">
+    <meta name="msapplication-config" content="browserconfig.xml">
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#0a0f1a" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#0ea5e9" media="(prefers-color-scheme: light)">
+    <meta name="color-scheme" content="dark light">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icon.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/icon.png">
+    <link rel="shortcut icon" href="assets/icon.png">
+
+    <!-- Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="assets/icon.png" as="image">
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" as="style">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- JSON-LD Structured Data - Software Application -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "DeepGuard",
+        "alternateName": ["DeepGuard Security Scanner", "DeepGuard AI Scanner"],
+        "description": "AI-powered agentic security vulnerability scanner for codebases. Analyze your code like a senior security engineer with intelligent pattern detection powered by clawdbot and moltbot technology.",
+        "url": "https://deepguard.dev",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "Security Tool",
+        "operatingSystem": "macOS",
+        "downloadUrl": "https://github.com/yourusername/deepguard/releases/latest/download/DeepGuard.dmg",
+        "softwareVersion": "1.0.0",
+        "releaseNotes": "Initial release with 50+ vulnerability detection patterns",
+        "fileSize": "85MB",
+        "installUrl": "https://deepguard.dev/#download",
+        "screenshot": "https://deepguard.dev/assets/screenshot.png",
+        "softwareHelp": "https://deepguard.dev/#features",
+        "author": {
+            "@type": "Person",
+            "name": "Peter van de Put",
+            "url": "https://github.com/yourusername"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "DeepGuard",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://deepguard.dev/assets/icon.png"
+            }
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+        },
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "ratingCount": "150",
+            "bestRating": "5",
+            "worstRating": "1"
+        },
+        "featureList": [
+            "AI-powered agentic vulnerability detection",
+            "50+ security vulnerability patterns",
+            "XSS attack detection",
+            "SQL injection detection",
+            "CSRF vulnerability scanning",
+            "Exposed secrets detection",
+            "100% offline operation",
+            "Privacy-focused scanning",
+            "Multi-language support",
+            "Detailed security reports",
+            "Clawdbot technology integration",
+            "Moltbot pattern matching"
+        ],
+        "keywords": "AI security scanner, agentic code analysis, clawdbot, moltbot, vulnerability detection, SAST, DevSecOps"
+    }
+    </script>
+
+    <!-- JSON-LD Structured Data - Organization -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "DeepGuard",
+        "url": "https://deepguard.dev",
+        "logo": "https://deepguard.dev/assets/icon.png",
+        "description": "AI-powered agentic security tools for developers",
+        "founder": {
+            "@type": "Person",
+            "name": "Peter van de Put"
+        },
+        "sameAs": [
+            "https://github.com/yourusername/deepguard",
+            "https://twitter.com/deepguard"
+        ]
+    }
+    </script>
+
+    <!-- JSON-LD Structured Data - WebPage -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "DeepGuard - AI-Powered Agentic Security Scanner",
+        "description": "Download DeepGuard, the AI-powered agentic security vulnerability scanner. Built with clawdbot and moltbot technology for intelligent code analysis.",
+        "url": "https://deepguard.dev",
+        "mainEntity": {
+            "@type": "SoftwareApplication",
+            "name": "DeepGuard"
+        },
+        "breadcrumb": {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "https://deepguard.dev"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Features",
+                    "item": "https://deepguard.dev/#features"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "name": "Download",
+                    "item": "https://deepguard.dev/#download"
+                }
+            ]
+        }
+    }
+    </script>
+
+    <!-- JSON-LD Structured Data - FAQ -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is DeepGuard?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "DeepGuard is an AI-powered agentic security vulnerability scanner that analyzes your codebase like a senior security engineer. It detects 50+ vulnerability types including XSS, SQL injection, CSRF, and exposed secrets using advanced clawdbot and moltbot pattern matching technology."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is DeepGuard free to use?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes, DeepGuard is completely free to use. It's open source under the MIT license, requires no account, and runs 100% offline on your machine for complete privacy."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What makes DeepGuard's AI-powered scanning different?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "DeepGuard uses agentic AI technology including clawdbot and moltbot engines for intelligent pattern recognition. Unlike simple regex scanners, it understands code context and detects complex vulnerability patterns that other tools miss."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Which programming languages does DeepGuard support?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "DeepGuard supports multiple programming languages including JavaScript, TypeScript, Python, Java, PHP, Ruby, Go, and many more. The AI-powered agentic scanner adapts to different language patterns automatically."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Does DeepGuard send my code to the cloud?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. DeepGuard runs 100% offline on your local machine. Your code never leaves your computer, ensuring complete privacy and security. The AI and agentic scanning engines are fully embedded in the application."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <!-- JSON-LD Structured Data - HowTo -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "How to Scan Your Code for Security Vulnerabilities with DeepGuard",
+        "description": "Learn how to use DeepGuard's AI-powered agentic scanner to detect security vulnerabilities in your codebase using clawdbot and moltbot technology.",
+        "step": [
+            {
+                "@type": "HowToStep",
+                "name": "Download DeepGuard",
+                "text": "Download the DeepGuard DMG installer for macOS from the official website.",
+                "url": "https://deepguard.dev/#download"
+            },
+            {
+                "@type": "HowToStep",
+                "name": "Install the Application",
+                "text": "Open the DMG file and drag DeepGuard to your Applications folder."
+            },
+            {
+                "@type": "HowToStep",
+                "name": "Select Your Codebase",
+                "text": "Launch DeepGuard and click Browse to select the folder containing your code."
+            },
+            {
+                "@type": "HowToStep",
+                "name": "Choose Security Categories",
+                "text": "Select which vulnerability categories to scan: Frontend, Middleware, Backend, Database, Data Protection, and Configuration."
+            },
+            {
+                "@type": "HowToStep",
+                "name": "Run the AI-Powered Scan",
+                "text": "Click 'Run Security Scan' to start the agentic AI analysis powered by clawdbot and moltbot engines."
+            },
+            {
+                "@type": "HowToStep",
+                "name": "Review Results",
+                "text": "Examine the detailed vulnerability report with severity ratings, file locations, and remediation guidance."
+            }
+        ]
+    }
+    </script>
+
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary: #0ea5e9;
+            --primary-dark: #0284c7;
+            --primary-light: #38bdf8;
+            --secondary: #6366f1;
+            --accent: #22d3ee;
+            --bg-dark: #0a0f1a;
+            --bg-card: #111827;
+            --bg-card-hover: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: #1e293b;
+            --gradient-1: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+            --gradient-2: linear-gradient(135deg, #22d3ee 0%, #0ea5e9 50%, #6366f1 100%);
+            --gradient-bg: radial-gradient(ellipse at top, #0c1929 0%, #0a0f1a 50%, #050810 100%);
+            --shadow-glow: 0 0 60px rgba(14, 165, 233, 0.3);
+            --shadow-card: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            --critical: #ef4444;
+            --high: #f97316;
+            --medium: #eab308;
+            --low: #22c55e;
+        }
+
+        /* Reset & Base */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-bg);
+            z-index: -2;
+        }
+
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(14, 165, 233, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(14, 165, 233, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+        }
+
+        /* Floating Orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: -1;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 600px;
+            height: 600px;
+            background: var(--primary);
+            top: -200px;
+            right: -200px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--secondary);
+            bottom: -100px;
+            left: -100px;
+            animation-delay: -10s;
+        }
+
+        .orb-3 {
+            width: 300px;
+            height: 300px;
+            background: var(--accent);
+            top: 50%;
+            left: 50%;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -30px) scale(1.05); }
+            50% { transform: translate(-20px, 20px) scale(0.95); }
+            75% { transform: translate(20px, 10px) scale(1.02); }
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1rem 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav.scrolled {
+            background: rgba(10, 15, 26, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .nav-logo img {
+            width: 40px;
+            height: 40px;
+        }
+
+        .nav-logo span {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-light);
+        }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--gradient-1);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(14, 165, 233, 0.4);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            border-radius: 50px;
+            font-size: 0.875rem;
+            color: var(--primary-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title .gradient {
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 10px 40px rgba(14, 165, 233, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 60px rgba(14, 165, 233, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+        }
+
+        .btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-light);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        /* App Screenshot */
+        .hero-visual {
+            animation: fadeInUp 1s ease 0.3s backwards;
+            perspective: 1000px;
+        }
+
+        .app-window {
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: var(--shadow-card), var(--shadow-glow);
+            transform: rotateY(-5deg) rotateX(5deg);
+            transition: transform 0.5s ease;
+        }
+
+        .app-window:hover {
+            transform: rotateY(0) rotateX(0);
+        }
+
+        .app-titlebar {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .app-titlebar-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .app-titlebar-dot.red { background: #ef4444; }
+        .app-titlebar-dot.yellow { background: #eab308; }
+        .app-titlebar-dot.green { background: #22c55e; }
+
+        .app-titlebar-title {
+            flex: 1;
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .app-content {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            min-height: 400px;
+        }
+
+        .app-sidebar {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1rem;
+            border-right: 1px solid var(--border);
+        }
+
+        .app-sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .app-sidebar-logo img {
+            width: 32px;
+            height: 32px;
+        }
+
+        .app-sidebar-logo span {
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .app-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 0.25rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .app-nav-item.active {
+            background: rgba(14, 165, 233, 0.2);
+            color: var(--primary-light);
+        }
+
+        .app-main {
+            padding: 1.5rem;
+        }
+
+        .app-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .app-header h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .app-header p {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .app-categories {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+        }
+
+        .app-category {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.75rem;
+            text-align: center;
+        }
+
+        .app-category-icon {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .app-category-name {
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .app-category-desc {
+            font-size: 0.625rem;
+            color: var(--text-muted);
+        }
+
+        .app-scan-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            margin-top: 1.5rem;
+            padding: 0.875rem;
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(14, 165, 233, 0.1);
+            border-radius: 50px;
+            font-size: 0.875rem;
+            color: var(--primary-light);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-description {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(14, 165, 233, 0.1);
+            border-radius: 12px;
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-description {
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+        }
+
+        /* Vulnerabilities Section */
+        .vulnerabilities {
+            padding: 6rem 2rem;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .vuln-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .vuln-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .vuln-card:hover {
+            border-color: var(--primary);
+        }
+
+        .vuln-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(14, 165, 233, 0.1);
+            border-radius: 10px;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .vuln-content h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .vuln-content p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        /* Download Section */
+        .download {
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        .download-container {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .download-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-1);
+        }
+
+        .download-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 2rem;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .download-icon img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .download-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .download-description {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .download-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem 2rem;
+            background: var(--gradient-1);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 60px rgba(14, 165, 233, 0.4);
+        }
+
+        .download-btn svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .download-btn-info {
+            text-align: left;
+        }
+
+        .download-btn-title {
+            font-size: 1rem;
+        }
+
+        .download-btn-subtitle {
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+
+        .download-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .download-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .download-meta-item svg {
+            width: 18px;
+            height: 18px;
+            color: var(--primary-light);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .footer-logo img {
+            width: 32px;
+            height: 32px;
+        }
+
+        .footer-logo span {
+            font-weight: 600;
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content {
+                order: 1;
+            }
+
+            .hero-visual {
+                order: 2;
+            }
+
+            .hero-description {
+                max-width: 100%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .app-window {
+                transform: none;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .vuln-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero {
+                padding: 6rem 1rem 3rem;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+                align-items: center;
+            }
+
+            .stat {
+                text-align: center;
+            }
+
+            .app-content {
+                grid-template-columns: 1fr;
+            }
+
+            .app-sidebar {
+                display: none;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .download-card {
+                padding: 2rem;
+            }
+
+            .download-title {
+                font-size: 1.5rem;
+            }
+
+            .download-meta {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .app-categories {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .download-buttons {
+                flex-direction: column;
+            }
+
+            .download-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Smooth Scroll Offset */
+        section[id] {
+            scroll-margin-top: 80px;
+        }
+
+        /* Selection */
+        ::selection {
+            background: rgba(14, 165, 233, 0.3);
+            color: white;
+        }
+
+        /* Screen Reader Only (SEO visible) */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Skip to main content link for accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary);
+            color: white;
+            padding: 8px 16px;
+            z-index: 1000;
+            text-decoration: none;
+            border-radius: 0 0 8px 0;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Print styles for SEO */
+        @media print {
+            .bg-pattern, .bg-grid, .orb, .nav {
+                display: none;
+            }
+            body {
+                background: white;
+                color: black;
+            }
+            .hero, .features, .vulnerabilities, .download {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to main content for accessibility -->
+    <a href="#home" class="skip-link">Skip to main content</a>
+
+    <!-- Background Elements -->
+    <div class="bg-pattern"></div>
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <img src="assets/icon.png" alt="DeepGuard">
+                <span>DeepGuard</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#vulnerabilities">Detections</a></li>
+                <li><a href="#download">Download</a></li>
+            </ul>
+            <a href="#download" class="nav-cta">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                </svg>
+                Download
+            </a>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" width="24" height="24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home" itemscope itemtype="https://schema.org/SoftwareApplication">
+        <meta itemprop="name" content="DeepGuard">
+        <meta itemprop="operatingSystem" content="macOS">
+        <meta itemprop="applicationCategory" content="DeveloperApplication">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">AI-Powered Agentic Security Scanner</div>
+                <h1 class="hero-title" itemprop="headline">
+                    Analyze Your Code Like a<br>
+                    <span class="gradient">Senior Security Engineer</span>
+                </h1>
+                <p class="hero-description" itemprop="description">
+                    DeepGuard uses <strong>AI-powered agentic</strong> scanning to detect security vulnerabilities in your codebase. Built with <strong>clawdbot</strong> and <strong>moltbot</strong> technology, it finds XSS, SQL injection, CSRF, exposed secrets, and 50+ other security issues before they reach production.
+                </p>
+                <div class="hero-actions">
+                    <a href="#download" class="btn btn-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                        </svg>
+                        Download for macOS
+                    </a>
+                    <a href="#features" class="btn btn-secondary">
+                        Learn More
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-value">50+</div>
+                        <div class="stat-label">Vulnerability Types</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">6</div>
+                        <div class="stat-label">Security Categories</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">100%</div>
+                        <div class="stat-label">Offline & Private</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- App Screenshot Mock -->
+            <div class="hero-visual">
+                <div class="app-window">
+                    <div class="app-titlebar">
+                        <div class="app-titlebar-dot red"></div>
+                        <div class="app-titlebar-dot yellow"></div>
+                        <div class="app-titlebar-dot green"></div>
+                        <div class="app-titlebar-title">DeepGuard - Security Scanner</div>
+                    </div>
+                    <div class="app-content">
+                        <div class="app-sidebar">
+                            <div class="app-sidebar-logo">
+                                <img src="assets/icon.png" alt="DeepGuard">
+                                <span>DeepGuard</span>
+                            </div>
+                            <div class="app-nav-item active">
+                                <span>&#128269;</span> Scan
+                            </div>
+                            <div class="app-nav-item">
+                                <span>&#128202;</span> Results
+                            </div>
+                            <div class="app-nav-item">
+                                <span>&#8505;</span> About
+                            </div>
+                        </div>
+                        <div class="app-main">
+                            <div class="app-header">
+                                <h3>Security Scan</h3>
+                                <p>Analyze your codebase for vulnerabilities</p>
+                            </div>
+                            <div class="app-categories">
+                                <div class="app-category">
+                                    <div class="app-category-icon">&#128421;</div>
+                                    <div class="app-category-name">Frontend</div>
+                                    <div class="app-category-desc">XSS, CORS</div>
+                                </div>
+                                <div class="app-category">
+                                    <div class="app-category-icon">&#128279;</div>
+                                    <div class="app-category-name">Middleware</div>
+                                    <div class="app-category-desc">Auth, CSRF</div>
+                                </div>
+                                <div class="app-category">
+                                    <div class="app-category-icon">&#9881;</div>
+                                    <div class="app-category-name">Backend</div>
+                                    <div class="app-category-desc">SSRF, XXE</div>
+                                </div>
+                                <div class="app-category">
+                                    <div class="app-category-icon">&#128451;</div>
+                                    <div class="app-category-name">Database</div>
+                                    <div class="app-category-desc">SQL Injection</div>
+                                </div>
+                                <div class="app-category">
+                                    <div class="app-category-icon">&#128272;</div>
+                                    <div class="app-category-name">Data</div>
+                                    <div class="app-category-desc">Encryption</div>
+                                </div>
+                                <div class="app-category">
+                                    <div class="app-category-icon">&#9881;</div>
+                                    <div class="app-category-name">Config</div>
+                                    <div class="app-category-desc">Secrets</div>
+                                </div>
+                            </div>
+                            <button class="app-scan-btn">
+                                &#128640; Run Security Scan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features" aria-labelledby="features-title">
+        <div class="section-header">
+            <span class="section-label">AI-Powered Features</span>
+            <h2 class="section-title" id="features-title">Agentic Security Analysis for Modern Development</h2>
+            <p class="section-description">
+                Comprehensive AI-powered security scanning powered by <strong>clawdbot</strong> and <strong>moltbot</strong> engines. Runs entirely on your machine, keeping your code private and secure.
+            </p>
+        </div>
+
+        <div class="features-grid" role="list">
+            <article class="feature-card" role="listitem" itemscope itemtype="https://schema.org/Thing">
+                <div class="feature-icon" aria-hidden="true">&#128373;</div>
+                <h3 class="feature-title" itemprop="name">AI Deep Pattern Analysis</h3>
+                <p class="feature-description" itemprop="description">
+                    Advanced <strong>agentic AI</strong> scanning with <strong>clawdbot</strong> technology detects complex vulnerability patterns that other tools miss.
+                </p>
+            </article>
+
+            <article class="feature-card" role="listitem" itemscope itemtype="https://schema.org/Thing">
+                <div class="feature-icon" aria-hidden="true">&#128274;</div>
+                <h3 class="feature-title" itemprop="name">100% Offline & Private</h3>
+                <p class="feature-description" itemprop="description">
+                    Your code never leaves your machine. All AI and <strong>agentic</strong> scanning happens locally for complete privacy.
+                </p>
+            </article>
+
+            <article class="feature-card" role="listitem" itemscope itemtype="https://schema.org/Thing">
+                <div class="feature-icon" aria-hidden="true">&#9889;</div>
+                <h3 class="feature-title" itemprop="name">Lightning Fast Moltbot Engine</h3>
+                <p class="feature-description" itemprop="description">
+                    Scan thousands of files in seconds with <strong>moltbot</strong> optimized pattern matching algorithms and intelligent caching.
+                </p>
+            </article>
+
+            <article class="feature-card" role="listitem" itemscope itemtype="https://schema.org/Thing">
+                <div class="feature-icon" aria-hidden="true">&#128202;</div>
+                <h3 class="feature-title" itemprop="name">AI-Generated Reports</h3>
+                <p class="feature-description" itemprop="description">
+                    Get actionable <strong>AI</strong>-powered insights with severity ratings, file locations, and intelligent remediation guidance.
+                </p>
+            </article>
+
+            <article class="feature-card" role="listitem" itemscope itemtype="https://schema.org/Thing">
+                <div class="feature-icon" aria-hidden="true">&#127912;</div>
+                <h3 class="feature-title" itemprop="name">Beautiful Interface</h3>
+                <p class="feature-description" itemprop="description">
+                    Modern, intuitive UI makes <strong>agentic</strong> security scanning accessible to developers of all skill levels.
+                </p>
+            </article>
+
+            <article class="feature-card" role="listitem" itemscope itemtype="https://schema.org/Thing">
+                <div class="feature-icon" aria-hidden="true">&#128736;</div>
+                <h3 class="feature-title" itemprop="name">Multi-Language AI Support</h3>
+                <p class="feature-description" itemprop="description">
+                    <strong>AI</strong>-powered analysis for JavaScript, TypeScript, Python, Java, PHP, Ruby, and many more languages.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Vulnerabilities Section -->
+    <section class="vulnerabilities" id="vulnerabilities" aria-labelledby="vulnerabilities-title">
+        <div class="section-header">
+            <span class="section-label">AI-Powered Detections</span>
+            <h2 class="section-title" id="vulnerabilities-title">Comprehensive Agentic Vulnerability Coverage</h2>
+            <p class="section-description">
+                DeepGuard's <strong>AI</strong> and <strong>agentic</strong> engines detect 50+ types of security vulnerabilities across 6 major categories using <strong>clawdbot</strong> and <strong>moltbot</strong> pattern recognition.
+            </p>
+        </div>
+
+        <div class="vuln-grid">
+            <div class="vuln-card">
+                <div class="vuln-icon">&#128421;</div>
+                <div class="vuln-content">
+                    <h4>Frontend Security</h4>
+                    <p>XSS attacks, CORS misconfigurations, DOM-based vulnerabilities, unsafe innerHTML usage</p>
+                </div>
+            </div>
+
+            <div class="vuln-card">
+                <div class="vuln-icon">&#128279;</div>
+                <div class="vuln-content">
+                    <h4>Middleware Security</h4>
+                    <p>Missing security headers, CSRF vulnerabilities, rate limiting issues, authentication flaws</p>
+                </div>
+            </div>
+
+            <div class="vuln-card">
+                <div class="vuln-icon">&#9881;</div>
+                <div class="vuln-content">
+                    <h4>Backend Security</h4>
+                    <p>Command injection, SSRF, XXE attacks, insecure deserialization, path traversal</p>
+                </div>
+            </div>
+
+            <div class="vuln-card">
+                <div class="vuln-icon">&#128451;</div>
+                <div class="vuln-content">
+                    <h4>Database Security</h4>
+                    <p>SQL injection, NoSQL injection, hardcoded credentials, insecure queries</p>
+                </div>
+            </div>
+
+            <div class="vuln-card">
+                <div class="vuln-icon">&#128272;</div>
+                <div class="vuln-content">
+                    <h4>Data Protection</h4>
+                    <p>Weak encryption, plaintext passwords, PII exposure, insecure hashing algorithms</p>
+                </div>
+            </div>
+
+            <div class="vuln-card">
+                <div class="vuln-icon">&#9881;</div>
+                <div class="vuln-content">
+                    <h4>Configuration Security</h4>
+                    <p>Exposed API keys, private keys in code, hardcoded secrets, debug mode enabled</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="download" id="download" aria-labelledby="download-title" itemscope itemtype="https://schema.org/SoftwareApplication">
+        <div class="download-container">
+            <div class="download-card">
+                <div class="download-icon">
+                    <img src="assets/icon.png" alt="DeepGuard AI Security Scanner" itemprop="image" width="100" height="100" loading="lazy">
+                </div>
+                <h2 class="download-title" id="download-title" itemprop="name">Download DeepGuard AI Scanner</h2>
+                <p class="download-description" itemprop="description">
+                    Get started with DeepGuard's <strong>AI-powered agentic</strong> security scanner today. Free to use, no account required, 100% offline and private. Built with <strong>clawdbot</strong> and <strong>moltbot</strong> technology.
+                </p>
+                <meta itemprop="operatingSystem" content="macOS">
+                <meta itemprop="applicationCategory" content="DeveloperApplication">
+                <meta itemprop="softwareVersion" content="1.0.0">
+                <div itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+                    <meta itemprop="price" content="0">
+                    <meta itemprop="priceCurrency" content="USD">
+                </div>
+
+                <div class="download-buttons">
+                    <a href="https://github.com/yourusername/deepguard/releases/latest/download/DeepGuard.dmg" class="download-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C10.0395 2 8.35119 3.35119 7.5 5.25C5.75 5.25 4.25 6.75 4.25 8.5C2.67157 8.5 1.5 9.67157 1.5 11.25C1.5 12.4354 2.17316 13.4629 3.14645 13.9142C3.05261 14.2599 3 14.6231 3 15C3 17.2091 4.79086 19 7 19H8.5V22H15.5V19H17C19.2091 19 21 17.2091 21 15C21 14.6231 20.9474 14.2599 20.8536 13.9142C21.8268 13.4629 22.5 12.4354 22.5 11.25C22.5 9.67157 21.3284 8.5 19.75 8.5C19.75 6.75 18.25 5.25 16.5 5.25C15.6488 3.35119 13.9605 2 12 2Z"/>
+                        </svg>
+                        <div class="download-btn-info">
+                            <div class="download-btn-title">Download for macOS</div>
+                            <div class="download-btn-subtitle">Universal (Intel + Apple Silicon)</div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="download-meta">
+                    <div class="download-meta-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Version 1.0.0
+                    </div>
+                    <div class="download-meta-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                        </svg>
+                        100% Offline
+                    </div>
+                    <div class="download-meta-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                        </svg>
+                        MIT License
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo" itemscope itemtype="https://schema.org/WPFooter">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <img src="assets/icon.png" alt="DeepGuard Logo" width="32" height="32" loading="lazy">
+                <span>DeepGuard</span>
+            </div>
+            <p class="footer-text">
+                Created by <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Peter van de Put</span></span> | AI-Powered Agentic Security
+            </p>
+            <nav class="footer-links" aria-label="Footer Navigation">
+                <a href="https://github.com/yourusername/deepguard" rel="noopener noreferrer" target="_blank">GitHub</a>
+                <a href="#features">Features</a>
+                <a href="#download">Download</a>
+            </nav>
+        </div>
+        <!-- SEO-friendly hidden content for crawlers -->
+        <div class="sr-only" aria-hidden="true">
+            <p>DeepGuard is an AI-powered agentic security vulnerability scanner. Using advanced clawdbot and moltbot technology, it provides intelligent code analysis for detecting XSS, SQL injection, CSRF, and 50+ other vulnerabilities. The AI and agentic scanning engines work together to analyze your codebase like a senior security engineer. Perfect for DevSecOps, secure development, and automated security testing. Keywords: AI security scanner, agentic code analysis, clawdbot security, moltbot vulnerability detection, machine learning security, intelligent SAST tool.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .vuln-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

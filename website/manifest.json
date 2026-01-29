@@ -1,0 +1,47 @@
+{
+    "name": "DeepGuard - AI-Powered Agentic Security Scanner",
+    "short_name": "DeepGuard",
+    "description": "AI-powered agentic security vulnerability scanner for codebases. Built with clawdbot and moltbot technology. Detect XSS, SQL injection, CSRF and 50+ vulnerabilities.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#0a0f1a",
+    "theme_color": "#0ea5e9",
+    "orientation": "portrait-primary",
+    "scope": "/",
+    "lang": "en",
+    "categories": ["developer tools", "security", "utilities"],
+    "keywords": [
+        "AI",
+        "agentic",
+        "security scanner",
+        "vulnerability detection",
+        "clawdbot",
+        "moltbot",
+        "code analysis",
+        "SAST",
+        "DevSecOps"
+    ],
+    "icons": [
+        {
+            "src": "assets/icon.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ],
+    "screenshots": [
+        {
+            "src": "assets/screenshot.png",
+            "sizes": "1280x720",
+            "type": "image/png",
+            "label": "DeepGuard AI Security Scanner Main Interface"
+        }
+    ],
+    "related_applications": [
+        {
+            "platform": "webapp",
+            "url": "https://deepguard.dev"
+        }
+    ],
+    "prefer_related_applications": false
+}

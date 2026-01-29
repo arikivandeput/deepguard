@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Peter van de Put - Software Architect &amp; Entrepreneur | 40+ Years of Engineering Excellence</title>
+    <meta name="title" content="Peter van de Put - Software Architect & Entrepreneur">
+    <meta name="description"
+          content="Peter van de Put is a serial entrepreneur, software architect, and published author with 40+ years of software engineering experience. Founder of SEALD APPS. Creator of DeepGuard, author of Professional iOS Programming (Wiley) and the Mastering iOS Frameworks series.">
+    <meta name="keywords"
+          content="Peter van de Put, software architect, entrepreneur, iOS developer, SEALD APPS, DeepGuard, YourDeveloper, published author, Wiley, SpriteKit, XMPP, ERP consultant, solution architect">
+    <meta name="author" content="Peter van de Put">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://petervandeput.com/">
+    <meta property="og:title" content="Peter van de Put - Software Architect & Entrepreneur">
+    <meta property="og:description"
+          content="Serial entrepreneur and software architect with 40+ years of experience. Founder of SEALD APPS. Published author. Creator of DeepGuard.">
+    <meta property="og:site_name" content="Peter van de Put">
+    <meta property="og:locale" content="en_US">
+    <meta property="profile:first_name" content="Peter">
+    <meta property="profile:last_name" content="van de Put">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Peter van de Put - Software Architect & Entrepreneur">
+    <meta name="twitter:description"
+          content="Serial entrepreneur and software architect with 40+ years of experience. Founder of SEALD APPS. Published author.">
+    <meta name="twitter:creator" content="@paborr">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://petervandeput.com/">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/icon.png">
+
+    <!-- Theme -->
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="color-scheme" content="dark">
+
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+          rel="stylesheet">
+
+    <!-- JSON-LD Person -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Peter van de Put",
+            "url": "https://petervandeput.com",
+            "jobTitle": "Software Architect & Entrepreneur",
+            "worksFor": {
+                "@type": "Organization",
+                "name": "SEALD APPS"
+            },
+            "knowsAbout": [
+                "Software Architecture",
+                "iOS Development",
+                "ERP Systems",
+                "AI Security",
+                "Enterprise Software"
+            ],
+            "sameAs": [
+                "https://www.linkedin.com/in/petervandeput1/",
+                "https://github.com/yourdeveloper",
+                "https://medium.com/@petervandeput"
+            ]
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg: #050505;
+            --bg-elevated: #0a0a0a;
+            --bg-card: #111111;
+            --bg-card-hover: #191919;
+            --border: #1a1a1a;
+            --border-hover: #2a2a2a;
+            --text: #fafafa;
+            --text-secondary: #a0a0a0;
+            --text-muted: #666666;
+            --accent: #3b82f6;
+            --accent-hover: #60a5fa;
+            --accent-glow: rgba(59, 130, 246, 0.15);
+            --green: #10b981;
+            --purple: #8b5cf6;
+            --orange: #f59e0b;
+            --pink: #ec4899;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Noise texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Subtle gradient orbs */
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.07;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .glow-orb-1 {
+            width: 800px;
+            height: 800px;
+            background: var(--accent);
+            top: -300px;
+            left: -200px;
+        }
+
+        .glow-orb-2 {
+            width: 600px;
+            height: 600px;
+            background: var(--purple);
+            bottom: -200px;
+            right: -200px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.25rem 2rem;
+            transition: all 0.4s ease;
+        }
+
+        .nav.scrolled {
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-name {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 0 6rem;
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        .hero-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--border-hover);
+            margin-bottom: 2rem;
+            filter: grayscale(20%);
+            transition: filter 0.3s ease;
+        }
+
+        .hero-photo:hover {
+            filter: grayscale(0%);
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            width: 32px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -0.04em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title .thin {
+            font-weight: 300;
+            color: var(--text-secondary);
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 680px;
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.75rem;
+            border-radius: 8px;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            letter-spacing: -0.01em;
+        }
+
+        .btn-primary {
+            background: var(--text);
+            color: var(--bg);
+        }
+
+        .btn-primary:hover {
+            background: var(--text-secondary);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border-hover);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Stats bar */
+        .stats-bar {
+            display: flex;
+            gap: 3rem;
+            margin-top: 4rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            background: linear-gradient(135deg, var(--text), var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-top: 0.25rem;
+        }
+
+        /* Section Shared */
+        .section {
+            padding: 7rem 0;
+        }
+
+        .section-label {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin-bottom: 3rem;
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .project-card:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-icon.blue {
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .project-icon.green {
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .project-icon.purple {
+            background: rgba(139, 92, 246, 0.1);
+        }
+
+        .project-icon.orange {
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .project-tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .project-description {
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            flex: 1;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent);
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            transition: gap 0.3s ease;
+        }
+
+        .project-card:hover .project-link {
+            gap: 0.75rem;
+        }
+
+        /* Books */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .book-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .book-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+        }
+
+        .book-publisher {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--purple);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .book-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .book-description {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        /* Experience Timeline */
+        .experience-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .experience-item {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 3rem;
+            padding: 2.5rem 0;
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .experience-item:first-child {
+            padding-top: 0;
+        }
+
+        .experience-item:last-child {
+            border-bottom: none;
+        }
+
+        .experience-period {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .experience-content h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.01em;
+        }
+
+        .experience-content .company {
+            color: var(--accent);
+            font-size: 0.9375rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+        }
+
+        .experience-content p {
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-group h3 {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            padding: 0.375rem 0.875rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .skill-tag:hover {
+            border-color: var(--accent);
+            color: var(--text);
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1.25rem 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.9375rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+        }
+
+        .contact-link svg {
+            width: 20px;
+            height: 20px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 3rem 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-text {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.8125rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--text);
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 6rem 0 4rem;
+                min-height: auto;
+            }
+
+            .hero-title {
+                font-size: 2.25rem;
+            }
+
+            .hero-description {
+                font-size: 1.0625rem;
+            }
+
+            .stats-bar {
+                gap: 2rem;
+                flex-wrap: wrap;
+            }
+
+            .experience-item {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+
+            .projects-grid,
+            .books-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.875rem;
+            }
+
+            .stats-bar {
+                gap: 1.5rem;
+            }
+
+            .stat-number {
+                font-size: 1.5rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Print */
+        @media print {
+            .glow-orb, .nav {
+                display: none;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+
+            body::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Background -->
+<div class="glow-orb glow-orb-1"></div>
+<div class="glow-orb glow-orb-2"></div>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+    <div class="nav-inner">
+        <a href="#" class="nav-name">Peter van de Put</a>
+        <ul class="nav-links">
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#books">Books</a></li>
+
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="section">
+    <div class="container">
+        <img src="assets/peter.jpeg" alt="Peter van de Put" class="hero-photo" width="120" height="120">
+        <div class="hero-eyebrow">Software Architect &amp; Entrepreneur</div>
+        <h1 class="hero-title">
+            Building software<br>
+            <span class="thin">for over four decades.</span>
+        </h1>
+        <p class="hero-description">
+            Serial entrepreneur with 40+ years of software engineering and architecture experience.
+            (Co)-founded several successful startups.
+            Published author. I've delivered solutions for fortune 500 companies,
+            including 200+ iOS applications, Custom business solutions,
+            70+ ERP projects, eCommerce systems doing $100K+ in revenue/day , and published several books.
+        </p>
+        <div class="hero-actions">
+            <a href="deepguard.html" class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                     stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+                </svg>
+                Download DeepGuard
+            </a>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-number">40+</span>
+                <span class="stat-label">Years Engineering</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">200+</span>
+                <span class="stat-label">iOS Applications</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">70+</span>
+                <span class="stat-label">Projects</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">5</span>
+                <span class="stat-label">Published Books</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects -->
+<section class="section" id="projects">
+    <div class="container">
+        <div class="section-label">Projects</div>
+        <h2 class="section-title">What I'm doing today</h2>
+        <p class="section-subtitle">
+            Current projects and ventures spanning security tooling, application development, and enterprise solutions.
+        </p>
+
+        <div class="projects-grid">
+            <a href="deepguard.html" class="project-card fade-in">
+                <div class="project-icon blue">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"
+                         stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+                    </svg>
+                </div>
+                <span class="project-tag">Security</span>
+                <h3 class="project-title">DeepGuard</h3>
+                <p class="project-description">
+                    AI-powered agentic security vulnerability scanner for codebases. Analyzes code like a senior
+                    security engineer, detecting 50+ vulnerability types across 6 categories. Runs 100% offline for
+                    complete privacy.
+                </p>
+                <span class="project-link">
+                        Learn more
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24"
+                             stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round"
+                                                                            stroke-linejoin="round"
+                                                                            d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                    </span>
+            </a>
+
+            <div class="project-card fade-in">
+                <div class="project-icon green">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"
+                         stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+                    </svg>
+                </div>
+                <span class="project-tag">Artificial Intelligence</span>
+                <h3 class="project-title">SEALD APPS</h3>
+                <p class="project-description">
+                    An AI driven software platform for all industries. Soon to become available.
+                </p>
+            </div>
+
+            <div class="project-card fade-in">
+                <div class="project-icon purple">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"
+                         stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/>
+                    </svg>
+                </div>
+                <span class="project-tag">Realestate</span>
+                <h3 class="project-title">Realti</h3>
+                <p class="project-description">
+                    The platform for real estate information in the USA. Available for iOS, Android and Web. Over 100
+                    million properties available.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Books -->
+<section class="section" id="books" style="background: rgba(255,255,255,0.01);">
+    <div class="container">
+        <div class="section-label">Published Works</div>
+        <h2 class="section-title">Books</h2>
+        <p class="section-subtitle">
+            Technical books on iOS development published internationally.
+        </p>
+
+        <div class="books-grid">
+            <a href="https://www.wiley.com/en-us/Professional+iOS+Programming-p-9781118661130" target="_blank"
+               rel="noopener noreferrer" class="book-card fade-in">
+                <div class="book-publisher">Wiley (Wrox) &middot; 2013</div>
+                <h3 class="book-title">Professional iOS Programming</h3>
+                <p class="book-description">A comprehensive guide for creating advanced-level iOS applications. Covers
+                    professional architecture patterns, complex UI, networking, data persistence, and App Store
+                    deployment.</p>
+            </a>
+
+            <a href="https://www.amazon.com/Mastering-Spritekit-Framework-Professional-Frameworks-ebook/dp/B00FA62B9M"
+               target="_blank" rel="noopener noreferrer" class="book-card fade-in">
+                <div class="book-publisher">Mastering iOS Frameworks &middot; Vol. 1</div>
+                <h3 class="book-title">Mastering The SpriteKit Framework</h3>
+                <p class="book-description">Step-by-step guide to building professional iOS 2D games using the SpriteKit
+                    framework with modern Objective-C programming principles.</p>
+            </a>
+
+            <a href="https://www.amazon.com/Mastering-XMPP-Framework-Applications-Frameworks-ebook/dp/B00HS5X6WE"
+               target="_blank" rel="noopener noreferrer" class="book-card fade-in">
+                <div class="book-publisher">Mastering iOS Frameworks &middot; Vol. 3</div>
+                <h3 class="book-title">Mastering The XMPP Framework</h3>
+                <p class="book-description">Develop professional XMPP chat applications for iOS. Covers real-time
+                    messaging, presence management, and building scalable communication systems.</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<!-- Skills -->
+<section class="section" style="background: rgba(255,255,255,0.01);">
+    <div class="container">
+        <div class="section-label">Expertise</div>
+        <h2 class="section-title">Technical Skills</h2>
+        <p class="section-subtitle">
+            Deep expertise spanning mobile, enterprise, security, and modern cloud architectures.
+        </p>
+
+        <div class="skills-grid fade-in">
+            <div class="skill-group">
+                <h3>Languages</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">Swift</span>
+                    <span class="skill-tag">Objective-C</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">TypeScript</span>
+                    <span class="skill-tag">Java</span>
+                    <span class="skill-tag">Ruby</span>
+                    <span class="skill-tag">C</span>
+                    <span class="skill-tag">C++</span>
+                    <span class="skill-tag">Delphi</span>
+                    <span class="skill-tag">Pascal</span>
+                    <span class="skill-tag">Assembler</span>
+
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <h3>Technology</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">iOS / macOS / Linux / Windows</span>
+                    <span class="skill-tag">Docker </span>
+                    <span class="skill-tag">AWS Certified Solution Architect</span>
+                    <span class="skill-tag">Security</span>
+                    <span class="skill-tag">ERP Systems</span>
+                    <span class="skill-tag">AI / ML</span>
+                    <span class="skill-tag">Enterprise Architecture</span>
+                    <span class="skill-tag">DevSecOps</span>
+                </div>
+            </div>
+
+            <div class="skill-group">
+                <h3>Industries</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Education</span>
+                    <span class="skill-tag">Legal Cannabis</span>
+                    <span class="skill-tag">Realestate</span>
+                    <span class="skill-tag">Construction</span>
+                    <span class="skill-tag">Logistics</span>
+                    <span class="skill-tag">Manufacturing</span>
+                    <span class="skill-tag">Healthcare</span>
+                    <span class="skill-tag">Finance</span>
+
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</section>
+
+
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-inner">
+            <span class="footer-text">&copy; 2025 Peter van de Put. All rights reserved.</span>
+            <div class="footer-links">
+                 <a href="https://www.linkedin.com/in/petervandeput1/" target="_blank" rel="noopener noreferrer"
+               class="contact-link">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+                LinkedIn
+            </a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Navbar scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({behavior: 'smooth', block: 'start'});
+            }
+        });
+    });
+
+    // Intersection Observer for fade-in animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, {threshold: 0.1, rootMargin: '0px 0px -40px 0px'});
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

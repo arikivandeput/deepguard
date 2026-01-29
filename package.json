@@ -1,0 +1,82 @@
+{
+  "name": "deepguard",
+  "version": "1.0.0",
+  "description": "Security vulnerability scanner for codebases - Analyze your code like a senior security engineer",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "NODE_ENV=development electron .",
+    "build": "electron-builder",
+    "build:mac": "electron-builder --mac --publish never",
+    "build:mac:dmg": "electron-builder --mac dmg --publish never",
+    "build:mac:zip": "electron-builder --mac zip --publish never",
+    "build:win": "electron-builder --win --publish never",
+    "build:linux": "electron-builder --linux --publish never"
+  },
+  "build": {
+    "appId": "com.deepguard.app",
+    "productName": "DeepGuard",
+    "directories": {
+      "output": "dist"
+    },
+    "icon": "assets/icon.png",
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "icon": "assets/icon.icns",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "notarize": false
+    },
+    "afterSign": "scripts/notarize.js",
+    "dmg": {
+      "title": "DeepGuard",
+      "contents": [
+        {
+          "x": 130,
+          "y": 220
+        },
+        {
+          "x": 410,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Development"
+    }
+  },
+  "keywords": [
+    "security",
+    "scanner",
+    "vulnerability",
+    "code-analysis",
+    "electron",
+    "deepguard"
+  ],
+  "author": "Peter van de Put",
+  "license": "MIT",
+  "devDependencies": {
+    "@electron/notarize": "^2.5.0",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "dependencies": {
+    "glob": "^10.3.10"
+  }
+}

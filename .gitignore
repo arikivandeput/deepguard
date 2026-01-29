@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+.DS_Store
+*.log
+.env
+.env.*
+.env.build
+!.env.example
+
+# Website Docker
+website/nginx/certs/
+website/nginx/logs/
+
+# Temporary files
+/tmp/
