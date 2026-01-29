@@ -1,14 +1,14 @@
 #!/bin/bash
 
 # =============================================================================
-# DeepGuard Website - Startup Script
+# petervandeput.com Website - Startup Script
 # =============================================================================
-# High-level function: Starts the DeepGuard website with Docker Compose.
-#                      Handles network creation, certificate generation, and
-#                      container startup.
+# High-level function: Starts the petervandeput.com website with Docker
+#                      Compose. Handles certificate generation and container
+#                      startup.
 #
 # Disclaimer: No warranties for correct function.
-# Last-modified: 2025-01-28 [2025-01-28]
+# Last-modified: 2025-01-29 [2025-01-29]
 # Operating systems: Linux, macOS
 # Written by: Peter van de Put
 #
@@ -24,8 +24,8 @@ set -o pipefail # don't hide errors within pipes
 # Global Variables (read-only)
 # -----------------------------------------------------------------------------
 readonly SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-readonly NETWORK_NAME="web-proxy"
 readonly CERTS_DIR="${SCRIPT_DIR}/nginx/certs"
+readonly CERT_NAME="petervandeput"
 
 # -----------------------------------------------------------------------------
 # Function: show_usage
@@ -39,25 +39,23 @@ function show_usage() {
     cat << EOF
 Usage: $(basename "$0") [OPTIONS] [COMMAND]
 
-Start the DeepGuard website with Docker.
+Start the petervandeput.com website with Docker.
 
 COMMANDS:
-    start       Start all containers (default)
-    stop        Stop all containers
-    restart     Restart all containers
+    start       Start the website container (default)
+    stop        Stop the website container
+    restart     Restart the website container
     status      Show container status
     logs        Show container logs
-    clean       Stop and remove containers, networks
+    clean       Stop and remove container
 
 OPTIONS:
     -h, --help      Show this help message and exit
-    -p, --proxy     Start only the NGINX reverse proxy
-    -w, --website   Start only the website container
 
 EXAMPLES:
-    $(basename "$0")              # Start everything
-    $(basename "$0") --proxy      # Start only reverse proxy
-    $(basename "$0") stop         # Stop everything
+    $(basename "$0")              # Start the website
+    $(basename "$0") stop         # Stop the website
+    $(basename "$0") restart      # Restart the website
     $(basename "$0") logs         # View logs
 
 EOF
@@ -125,33 +123,16 @@ function check_docker() {
 }
 
 # -----------------------------------------------------------------------------
-# Function: create_network
-# -----------------------------------------------------------------------------
-# What it does: Creates the shared Docker network if it doesn't exist.
-# Input: None
-# Output: Creates network or logs that it exists
-# Called by: start_containers
-# -----------------------------------------------------------------------------
-function create_network() {
-    if ! docker network inspect "${NETWORK_NAME}" &> /dev/null; then
-        log_info "Creating Docker network: ${NETWORK_NAME}"
-        docker network create "${NETWORK_NAME}"
-    else
-        log_info "Docker network exists: ${NETWORK_NAME}"
-    fi
-}
-
-# -----------------------------------------------------------------------------
 # Function: ensure_certificates
 # -----------------------------------------------------------------------------
 # What it does: Generates SSL certificates if they don't exist.
 # Input: None
 # Output: Runs certificate generation script if needed
-# Called by: start_proxy
+# Called by: start_website
 # -----------------------------------------------------------------------------
 function ensure_certificates() {
-    if [[ ! -f "${CERTS_DIR}/deepguard.crt" ]] || \
-       [[ ! -f "${CERTS_DIR}/deepguard.key" ]]; then
+    if [[ ! -f "${CERTS_DIR}/${CERT_NAME}.crt" ]] || \
+       [[ ! -f "${CERTS_DIR}/${CERT_NAME}.key" ]]; then
         log_info "SSL certificates not found. Generating..."
         "${SCRIPT_DIR}/generate-certs.sh"
     else
@@ -160,86 +141,49 @@ function ensure_certificates() {
 }
 
 # -----------------------------------------------------------------------------
-# Function: start_proxy
-# -----------------------------------------------------------------------------
-# What it does: Starts the NGINX reverse proxy container.
-# Input: None
-# Output: Starts container
-# Called by: start_containers
-# -----------------------------------------------------------------------------
-function start_proxy() {
-    log_info "Starting NGINX reverse proxy..."
-    ensure_certificates
-    cd "${SCRIPT_DIR}"
-    docker compose -f docker-compose.nginx.yml up -d
-}
-
-# -----------------------------------------------------------------------------
 # Function: start_website
 # -----------------------------------------------------------------------------
-# What it does: Starts the DeepGuard website container.
+# What it does: Starts the website container.
 # Input: None
 # Output: Starts container
-# Called by: start_containers
-# -----------------------------------------------------------------------------
-function start_website() {
-    log_info "Starting DeepGuard website..."
-    cd "${SCRIPT_DIR}"
-    docker compose up -d
-}
-
-# -----------------------------------------------------------------------------
-# Function: start_containers
-# -----------------------------------------------------------------------------
-# What it does: Starts all containers (proxy and website).
-# Input: proxy_only, website_only flags
-# Output: Starts requested containers
 # Called by: main
 # -----------------------------------------------------------------------------
-function start_containers() {
-    local proxy_only="$1"
-    local website_only="$2"
+function start_website() {
+    ensure_certificates
 
-    create_network
+    log_info "Starting petervandeput.com website..."
+    cd "${SCRIPT_DIR}"
+    docker compose up -d
 
-    if [[ "${website_only}" == "true" ]]; then
-        start_website
-    elif [[ "${proxy_only}" == "true" ]]; then
-        start_proxy
-    else
-        start_proxy
-        start_website
-    fi
-
-    log_success "Containers started successfully!"
+    log_success "Website started successfully!"
     echo ""
     echo "Access the website at:"
     echo "  https://localhost"
-    echo "  https://deepguard.dev (if DNS configured)"
+    echo "  https://petervandeput.com (if DNS configured)"
     echo ""
-    echo "Note: You may need to accept the self-signed certificate in your browser."
+    echo "Note: You may need to accept the self-signed" \
+        "certificate in your browser."
 }
 
 # -----------------------------------------------------------------------------
-# Function: stop_containers
+# Function: stop_website
 # -----------------------------------------------------------------------------
-# What it does: Stops all containers.
+# What it does: Stops the website container.
 # Input: None
-# Output: Stops containers
+# Output: Stops container
 # Called by: main
 # -----------------------------------------------------------------------------
-function stop_containers() {
-    log_info "Stopping containers..."
+function stop_website() {
+    log_info "Stopping website..."
     cd "${SCRIPT_DIR}"
     docker compose down 2>/dev/null || true
-    docker compose -f docker-compose.nginx.yml down 2>/dev/null || true
-    log_success "Containers stopped."
+    log_success "Website stopped."
 }
 
 # -----------------------------------------------------------------------------
 # Function: show_status
 # -----------------------------------------------------------------------------
-# What it does: Shows the status of all containers.
+# What it does: Shows the status of the website container.
 # Input: None
 # Output: Container status
 # Called by: main
@@ -247,40 +191,34 @@ function stop_containers() {
 function show_status() {
     log_info "Container status:"
     echo ""
-    docker ps --filter "network=${NETWORK_NAME}" \
-        --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+    cd "${SCRIPT_DIR}"
+    docker compose ps
 }
 
 # -----------------------------------------------------------------------------
 # Function: show_logs
 # -----------------------------------------------------------------------------
-# What it does: Shows logs from all containers.
+# What it does: Shows logs from the website container.
 # Input: None
 # Output: Container logs
 # Called by: main
 # -----------------------------------------------------------------------------
 function show_logs() {
     cd "${SCRIPT_DIR}"
-    docker compose -f docker-compose.nginx.yml logs -f &
-    docker compose logs -f &
-    wait
+    docker compose logs -f
 }
 
 # -----------------------------------------------------------------------------
 # Function: clean_up
 # -----------------------------------------------------------------------------
-# What it does: Stops containers and removes network.
+# What it does: Stops container and removes resources.
 # Input: None
 # Output: Cleans up Docker resources
 # Called by: main
 # -----------------------------------------------------------------------------
 function clean_up() {
     log_info "Cleaning up..."
-    stop_containers
-    if docker network inspect "${NETWORK_NAME}" &> /dev/null; then
-        log_info "Removing network: ${NETWORK_NAME}"
-        docker network rm "${NETWORK_NAME}" 2>/dev/null || true
-    fi
+    stop_website
     log_success "Cleanup complete."
 }
 
@@ -294,8 +232,6 @@ function clean_up() {
 # -----------------------------------------------------------------------------
 function main() {
     local command="start"
-    local proxy_only="false"
-    local website_only="false"
 
     # Parse command line arguments
     while [[ $# -gt 0 ]]; do
@@ -303,14 +239,6 @@ function main() {
             -h|--help)
                 show_usage
                 exit 0
-                ;;
-            -p|--proxy)
-                proxy_only="true"
-                shift
-                ;;
-            -w|--website)
-                website_only="true"
-                shift
                 ;;
             start|stop|restart|status|logs|clean)
                 command="$1"
@@ -328,14 +256,14 @@ function main() {
 
     case "${command}" in
         start)
-            start_containers "${proxy_only}" "${website_only}"
+            start_website
             ;;
         stop)
-            stop_containers
+            stop_website
             ;;
         restart)
-            stop_containers
-            start_containers "${proxy_only}" "${website_only}"
+            stop_website
+            start_website
             ;;
         status)
             show_status

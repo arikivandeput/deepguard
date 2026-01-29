@@ -1,13 +1,13 @@
 #!/bin/bash
 
 # =============================================================================
-# Generate Self-Signed SSL Certificates for DeepGuard
+# Generate Self-Signed SSL Certificates for petervandeput.com
 # =============================================================================
 # High-level function: Generates self-signed SSL certificates for local
-#                      development and testing of the DeepGuard website.
+#                      development and testing of the website.
 #
 # Disclaimer: No warranties for correct function.
-# Last-modified: 2025-01-28 [2025-01-28]
+# Last-modified: 2025-01-29 [2025-01-29]
 # Operating systems: Linux, macOS
 # Written by: Peter van de Put
 #
@@ -24,16 +24,16 @@ set -o pipefail # don't hide errors within pipes
 # -----------------------------------------------------------------------------
 readonly SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 readonly CERTS_DIR="${SCRIPT_DIR}/nginx/certs"
-readonly CERT_NAME="deepguard"
+readonly CERT_NAME="petervandeput"
 readonly VALIDITY_DAYS_IN_DAYS=365
 readonly KEY_SIZE_IN_BITS=2048
-readonly COUNTRY="NL"
-readonly STATE="Noord-Holland"
-readonly CITY="Amsterdam"
-readonly ORGANIZATION="DeepGuard"
+readonly COUNTRY="US"
+readonly STATE="Florida"
+readonly CITY="St. Petersburg"
+readonly ORGANIZATION="Peter van de Put"
 readonly ORGANIZATIONAL_UNIT="Development"
-readonly COMMON_NAME="deepguard.dev"
-readonly EMAIL="admin@deepguard.dev"
+readonly COMMON_NAME="petervandeput.com"
+readonly EMAIL="admin@petervandeput.com"
 
 # -----------------------------------------------------------------------------
 # Function: show_usage
@@ -47,7 +47,7 @@ function show_usage() {
     cat << EOF
 Usage: $(basename "$0") [OPTIONS]
 
-Generate self-signed SSL certificates for DeepGuard website.
+Generate self-signed SSL certificates for petervandeput.com website.
 
 OPTIONS:
     -h, --help      Show this help message and exit
@@ -236,7 +236,8 @@ function display_certificate_info() {
     echo "    ${CERTS_DIR}/${CERT_NAME}.crt"
     echo ""
     echo "To trust this certificate on Linux, copy to:"
-    echo "  /usr/local/share/ca-certificates/ and run: sudo update-ca-certificates"
+    echo "  /usr/local/share/ca-certificates/" \
+        "and run: sudo update-ca-certificates"
     echo ""
 }
 
@@ -280,7 +281,7 @@ function main() {
     done
 
     echo "=============================================="
-    echo "DeepGuard SSL Certificate Generator"
+    echo "petervandeput.com SSL Certificate Generator"
     echo "=============================================="
     echo ""
 

@@ -1,52 +1,46 @@
 # =============================================================================
-# Docker Compose - DeepGuard Website
+# Docker Compose - petervandeput.com Website
 # =============================================================================
-# High-level function: Runs the DeepGuard static website behind the shared
-#                      NGINX reverse proxy.
+# High-level function: Runs the personal website with NGINX serving static
+#                      files directly over HTTPS with self-signed certificates.
 #
 # Disclaimer: No warranties for correct function.
-# Last-modified: 2025-01-28 [2025-01-28]
+# Last-modified: 2025-01-29 [2025-01-29]
 # Operating systems: Linux, macOS
 # Written by: Peter van de Put
 # =============================================================================
 #
 # Usage:
-#   1. Ensure the shared network exists:
-#      docker network create web-proxy
+#   1. Generate SSL certificates (run generate-certs.sh first)
 #
-#   2. Ensure the NGINX reverse proxy is running:
-#      docker compose -f docker-compose.nginx.yml up -d
-#
-#   3. Start this website:
+#   2. Start the website:
 #      docker compose up -d
 #
 # =============================================================================
 
 services:
-  deepguard-website:
+  website:
     image: nginx:alpine
-    container_name: deepguard-website
+    container_name: petervandeput-website
     restart: unless-stopped
-    # No external ports - accessed via reverse proxy
-    expose:
-      - "80"
+    ports:
+      - "80:80"
+      - "443:443"
     volumes:
       # Website files
       - ./:/usr/share/nginx/html:ro
-      # Site-specific NGINX config
-      - ./nginx/website.conf:/etc/nginx/conf.d/default.conf:ro
-    networks:
-      - web-proxy
+      # NGINX configuration
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      # SSL certificates
+      - ./nginx/certs:/etc/nginx/certs:ro
+      # Logs
+      - ./nginx/logs:/var/log/nginx
     labels:
-      - "com.deepguard.description=DeepGuard Website - AI-Powered Agentic Security Scanner"
-      - "com.deepguard.version=1.0.0"
+      - "com.petervandeput.description=petervandeput.com - Personal Website"
+      - "com.petervandeput.version=1.0.0"
     healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost/"]
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost/health"]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 5s
-
-networks:
-  web-proxy:
-    external: true
